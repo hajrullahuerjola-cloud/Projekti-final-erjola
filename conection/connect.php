@@ -1,8 +1,8 @@
 <?php
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "projekti-final-erjola";
+$servername = "db.fr-roub1.bengt.wasmernet.com";
+$username = "user_5ae55ebd";
+$password = "pw_dYqsAJfSxWjFL3FfmNXr515Q7MJqpLRY";
+$dbname = "db_1d65450a";
 
 // Krijimi i lidhjes me databazën
 $conn = new mysqli($servername, $username, $password, $dbname);
