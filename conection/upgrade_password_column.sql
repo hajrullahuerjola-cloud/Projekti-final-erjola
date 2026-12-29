@@ -1,0 +1,2 @@
+ALTER TABLE users_tbl
+    MODIFY password VARCHAR(255) NOT NULL;

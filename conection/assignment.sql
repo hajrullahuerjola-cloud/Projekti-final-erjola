@@ -235,7 +235,7 @@ INSERT INTO `teacher_tbl` (`teacher_id`, `f_name`, `l_name`, `gender`, `dob`, `p
 CREATE TABLE IF NOT EXISTS `users_tbl` (
   `u_id` int(10) unsigned NOT NULL AUTO_INCREMENT,
   `username` varchar(50) NOT NULL,
-  `password` varchar(30) NOT NULL,
+  `password` varchar(255) NOT NULL,
   `type` char(10) NOT NULL,
   `note` varchar(100) NOT NULL,
   PRIMARY KEY (`u_id`)

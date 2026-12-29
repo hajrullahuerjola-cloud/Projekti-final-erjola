@@ -16,14 +16,21 @@
         $pwd = $_POST['pwdtxt'] ?? "";
 
         $stmt = $conn->prepare(
-            "SELECT * FROM users_tbl WHERE username = ? AND password = ?"
+            "SELECT u_id, username, password, type FROM users_tbl WHERE username = ?"
         );
-        $stmt->bind_param("ss", $uname, $pwd);
+        $stmt->bind_param("s", $uname);
         $stmt->execute();
         $result = $stmt->get_result();
+        $row = $result->fetch_assoc();
 
-        if ($result->num_rows > 0) {
-            $row = $result->fetch_assoc();
+        if ($row && (password_verify($pwd, $row['password']) || hash_equals((string)$row['password'], $pwd))) {
+            if (!password_verify($pwd, $row['password'])) {
+                $passwordHash = password_hash($pwd, PASSWORD_DEFAULT);
+                $updatePassword = $conn->prepare("UPDATE users_tbl SET password = ? WHERE u_id = ?");
+                $updatePassword->bind_param("si", $passwordHash, $row['u_id']);
+                $updatePassword->execute();
+                $updatePassword->close();
+            }
             session_regenerate_id(true);
             $_SESSION['user_id'] = $row['u_id'];
             $_SESSION['username'] = $row['username'];

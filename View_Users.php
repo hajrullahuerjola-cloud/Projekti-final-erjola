@@ -74,7 +74,7 @@ if(isset($_GET['rs_id']))
       <tr bgcolor="<?php echo $color?>">
             <td><?php echo $i;?></td>
             <td><?php echo $row['username'];?></td>
-            <td><?php echo $row['password'];?></td>
+            <td><span aria-label="Fjalëkalimi i fshehur">••••••••</span></td>
             <td><?php echo $row['type'];?></td>
             <td><?php echo $row['note'];?></td>
             <td align="center"><a href="?tag=susers_entry&opr=upd&rs_id=<?php echo $row['u_id'];?>" title="Upate"><img style="-webkit-box-shadow: 0px 0px 0px 0px rgba(50, 50, 50, 0.75);-moz-box-shadow:    0px 0px 0px 0px rgba(50, 50, 50, 0.75);box-shadow:         0px 0px 0px 0px rgba(50, 50, 50, 0.75);" src="picture/update.png" height="20" alt="Update" /></a></td>

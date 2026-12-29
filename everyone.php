@@ -22,7 +22,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>EduAdmin | Paneli i Menaxhimit</title>
-<link rel="stylesheet" type="text/css" href="css/home.css?v=20261229-dashboard" />
+<link rel="stylesheet" type="text/css" href="css/home.css?v=20261229-profile" />
 </head>
 <body>
     <header class="app-header">
@@ -32,6 +32,9 @@
         </a>
         <div class="header-actions">
             <span class="user-chip"><?php echo htmlspecialchars($_SESSION['username']); ?></span>
+            <?php if (($_SESSION['user_type'] ?? '') === 'creator'): ?>
+                <a href="everyone.php?tag=profile" class="profile-btn">Profili</a>
+            <?php endif; ?>
             <a href="logout.php" class="logout-btn">Dil</a>
         </div>
     </header>
@@ -50,6 +53,10 @@
                 case "":
                 case "home":
                     include("home.php");
+                    break;
+
+                case "profile":
+                    include("profile.php");
                     break;
 
                 case "student_entry":
