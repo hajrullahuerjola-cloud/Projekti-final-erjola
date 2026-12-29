@@ -91,7 +91,7 @@ if (isset($_POST['btn_upd'])) {
 
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 
-<link rel="stylesheet" type="text/css" href="css/style_entry.css" />
+<link rel="stylesheet" type="text/css" href="css/style_entry.css?v=20261229" />
 
 </head>
 

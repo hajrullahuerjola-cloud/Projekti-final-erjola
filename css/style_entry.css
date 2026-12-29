@@ -1,56 +1,66 @@
 :root {
-    --blue: #2563eb;
-    --text: #0f172a;
-    --muted: #64748b;
-    --line: #e2e8f0;
+    --form-blue: #2563eb;
+    --form-ink: #0f172a;
+    --form-muted: #64748b;
+    --form-line: #e2e8f0;
 }
+
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
-    color: var(--text);
+    color: var(--form-ink);
     background: transparent;
     font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
 
 .panel {
-    border: 1px solid var(--line);
-    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--form-line);
+    border-radius: 16px;
     background: #fff;
-    box-shadow: 0 8px 28px rgba(15, 23, 42, .06);
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .06);
 }
 
 .panel-heading {
-    padding: 18px 22px;
-    border-bottom: 1px solid var(--line);
+    padding: 21px 26px;
+    border-bottom: 1px solid var(--form-line);
+    background: linear-gradient(110deg, #fff, #f8fbff);
 }
 
 .panel-heading h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin: 0;
-    font-size: 20px;
-    letter-spacing: -.4px;
+    color: var(--form-ink);
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -.5px;
 }
 
-.panel-body {
-    padding: 24px;
+.panel-heading .glyphicon {
+    color: var(--form-blue);
+    font-size: 18px;
 }
 
-.container, .container_form {
+.panel-body { padding: 24px 26px 30px; }
+.panel-body > .container { width: 100%; padding: 0; }
+.panel-body > .container p { margin: 0 0 20px; color: var(--form-muted); font-size: 14px; }
+.container_form { width: 100%; max-width: 760px; margin: 0 auto; }
+
+.panel form {
+    display: grid;
+    gap: 13px;
     width: 100%;
     max-width: 760px;
     margin: 0 auto;
 }
 
-.container p, .p_font {
-    color: var(--muted);
-}
+.panel form br { display: none; }
 
-.panel form {
-    display: grid;
-    gap: 14px;
-}
-
-.panel form > div,
 .teacher_name_pos,
+.teacher_radio_pos,
 .teacher_bday_box,
 .teacher_bdayPlace_pos,
 .teacher_address_pos,
@@ -60,6 +70,7 @@ body {
 .teacher_mobile_pos,
 .teacher_mail_pos,
 .teacher_note_pos,
+.teacher_btn_pos,
 .faculty_pos,
 .text_box_pos {
     width: 100% !important;
@@ -67,79 +78,144 @@ body {
     margin: 0 auto !important;
 }
 
-.teacher_name_pos,
-.teacher_bday_box {
+.teacher_name_pos {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
 }
 
-.teacher_bday_box { grid-template-columns: auto repeat(3, minmax(90px, 1fr)); align-items: center; }
+.teacher_bday_box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
 
-input[type="text"],
-input[type="password"],
-input[type="email"],
-input[type="number"],
-select,
-textarea,
-.form-control {
-    width: 100%;
+.teacher_bday_box > .p_font,
+.teacher_bday_box > span:first-child { flex: 1 0 100%; color: var(--form-muted); }
+.teacher_bday_box > .select_style { flex: 1 1 150px; }
+.teacher_radio_pos, .teacher_married_pos {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 42px;
+}
+
+.teacher_degree_pos {
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) minmax(160px, 1fr);
+    align-items: center;
+    gap: 12px;
+}
+
+.teacher_degree_pos > span { margin: 0 !important; color: var(--form-muted); }
+.select_style { width: 100% !important; min-width: 0; margin: 0 !important; border: 0; background: transparent; box-shadow: none; }
+
+.panel input[type="text"],
+.panel input[type="email"],
+.panel input[type="number"],
+.panel input[type="password"],
+.panel select,
+.panel textarea,
+.panel .form-control,
+#style_informations input[type="text"],
+#style_informations input[type="password"],
+#style_informations textarea {
+    display: block;
+    width: 100% !important;
+    min-width: 0;
     min-height: 44px;
-    margin: 0;
-    padding: 10px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
+    margin: 0 !important;
+    padding: 10px 13px;
+    border: 1px solid #d5deea;
+    border-radius: 9px;
     outline: none;
     background: #fff;
-    color: var(--text);
+    color: var(--form-ink);
     font: inherit;
+    font-size: 14px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .025);
+    transition: border-color .16s ease, box-shadow .16s ease;
 }
 
-textarea.form-control { height: 96px; resize: vertical; }
-input:focus, select:focus, textarea:focus { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(37,99,235,.08); }
+.panel textarea,
+#style_informations textarea { min-height: 94px; resize: vertical; }
 
-.select_style {
-    display: block;
-    width: 100%;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    background: #fff;
+.panel input:focus,
+.panel select:focus,
+.panel textarea:focus,
+#style_informations input:focus,
+#style_informations textarea:focus {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, .09);
 }
 
-.select_style select { border: 0; background: #fff; }
-
-input[type="radio"], input[type="checkbox"] {
-    width: 16px;
+.panel input::placeholder { color: #94a3b8; }
+.panel input[type="radio"], .panel input[type="checkbox"] {
+    width: 16px !important;
     height: 16px;
-    margin: 0 6px 0 12px;
-    accent-color: var(--blue);
+    min-height: 0;
+    margin: 0 4px 0 10px !important;
+    accent-color: var(--form-blue);
 }
 
-.btn,
-input[type="submit"],
-input[type="reset"],
-input[type="button"] {
+.panel .p_font { color: #475569; font-size: 14px; }
+
+.panel input[type="submit"],
+.panel input[type="reset"],
+#style_informations input[type="submit"],
+#style_informations input[type="reset"] {
+    width: auto !important;
+    min-width: 108px;
     min-height: 42px;
     padding: 9px 16px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
+    border: 1px solid #dbe3ee;
+    border-radius: 9px;
     background: #fff;
     color: #334155;
     font: inherit;
+    font-size: 13px;
     font-weight: 700;
     cursor: pointer;
+    box-shadow: none;
 }
 
-.btn-primary,
-input[type="submit"] {
-    border-color: var(--blue);
-    background: var(--blue);
+.panel input[type="submit"],
+#style_informations input[type="submit"] {
+    border-color: var(--form-blue);
+    background: var(--form-blue);
     color: #fff;
 }
 
-.btn-primary:hover, input[type="submit"]:hover { background: #1d4ed8; }
+.panel input[type="submit"]:hover,
+#style_informations input[type="submit"]:hover { background: #1d4ed8; }
+.panel input[type="reset"]:hover,
+#style_informations input[type="reset"]:hover { background: #f8fafc; }
 
-@media (max-width: 700px) {
-    .panel-body { padding: 16px; }
-    .teacher_name_pos, .teacher_bday_box { grid-template-columns: 1fr; }
+.teacher_btn_pos { display: flex; gap: 10px; }
+.panel form > div:not([class]) { max-width: 680px; }
+
+#style_informations {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 22px;
+    border: 1px solid var(--form-line);
+    border-radius: 14px;
+    background: #fff;
+}
+
+#style_informations table { width: 100%; border-collapse: separate; border-spacing: 0 12px; }
+#style_informations td:first-child { width: 130px; color: #475569; font-size: 13px; font-weight: 700; }
+#style_informations td[colspan] { padding-top: 8px; }
+
+@media (max-width: 640px) {
+    .panel-heading { padding: 17px 18px; }
+    .panel-heading h1 { font-size: 18px; }
+    .panel-body { padding: 18px; }
+    .teacher_name_pos, .teacher_degree_pos { grid-template-columns: 1fr; }
+    .teacher_bday_box > .select_style { flex-basis: 100%; }
+    .teacher_btn_pos { flex-wrap: wrap; }
+    #style_informations { padding: 16px; }
+    #style_informations td:first-child { width: 95px; }
 }
