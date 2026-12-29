@@ -22,7 +22,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>EduAdmin | Paneli i Menaxhimit</title>
-<link rel="stylesheet" type="text/css" href="css/home.css" />
+<link rel="stylesheet" type="text/css" href="css/home.css?v=20261229" />
 </head>
 <body>
     <header class="app-header">

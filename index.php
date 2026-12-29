@@ -42,7 +42,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>EduAdmin | Sistemi i Menaxhimit</title>
-    <link rel="stylesheet" type="text/css" href="css/login.css" />
+    <link rel="stylesheet" type="text/css" href="css/login.css?v=20261229" />
 </head>
 <body>
     <main class="login-page">
