@@ -1,11 +1,17 @@
 <?php
-$servername = "db.fr-roub1.bengt.wasmernet.com";
-$username = "user_5ae55ebd";
-$password = "pw_dYqsAJfSxWjFL3FfmNXr515Q7MJqpLRY";
-$dbname = "db_1d65450a";
+$envOrDefault = function ($name, $default) {
+    $value = getenv($name);
+    return $value === false || $value === "" ? $default : $value;
+};
+
+$servername = $envOrDefault("DB_HOST", "db.fr-roub1.bengt.wasmernet.com");
+$username = $envOrDefault("DB_USERNAME", "user_5ae55ebd");
+$password = $envOrDefault("DB_PASSWORD", "pw_dYqsAJfSxWjFL3FfmNXr515Q7MJqpLRY");
+$dbname = $envOrDefault("DB_NAME", "db_1d65450a");
+$port = (int)$envOrDefault("DB_PORT", "20184");
 
 // Krijimi i lidhjes me databazën
-$conn = new mysqli($servername, $username, $password, $dbname);
+$conn = new mysqli($servername, $username, $password, $dbname, $port);
 
 // Kontrollimi i lidhjes
 if ($conn->connect_error) {

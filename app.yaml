@@ -1,0 +1,16 @@
+kind: wasmer.io/App.v0
+owner: hajrullahuerjola
+name: projekti2-erjola
+package: .
+debug: false
+
+capabilities:
+  database:
+    engine: mysql
+
+locality:
+  regions:
+    - fr-roub1
+
+scaling:
+  mode: single_concurrency
