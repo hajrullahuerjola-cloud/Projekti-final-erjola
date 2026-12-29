@@ -13,7 +13,7 @@
 
     <link rel="stylesheet" type="text/css" href="css/home.css" />
 
-    <title>This project is developed by Projectworlds.in</title>
+    <title>This project is developed by Erjola Hajrullahu</title>
 </head>
 
 <body>
@@ -30,18 +30,18 @@
         <div class="panel-body">
 
             <div class="container">
-                <p style="text-align:center;">Projectworlds.</p>
+                <p style="text-align:center;">Projekti 2.</p>
             </div>
 
             <br><br>
 
             <h1><strong>Project title: </strong>College Management System</h1>
 
-            <h1><strong>Made by: </strong>projectworlds.in</h1>
+            <h1><strong>Made by: </strong>Erjola Hajrullahu</h1>
 
-            <h1><strong>College: </strong>CIMT Bhilai</h1>
+            <h1><strong>Course</strong>Digital School</h1>
 
-            <h1><strong>Branch: </strong>Computer science.</h1>
+            <h1><strong>Branch: </strong>Lipjan</h1>
 
         </div>
 

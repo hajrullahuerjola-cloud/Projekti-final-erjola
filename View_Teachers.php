@@ -28,11 +28,7 @@ if(isset($_GET['rs_id']))
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<link rel="stylesheet" type="text/css" href="bootstrap/css/bootstrap.css"/>
-<link rel="stylesheet" type="text/css" href="bootstrap/css/bootstrap.min.css"/>
-<link rel="stylesheet" type="text/css" href="bootstrap/css/bootstrap-theme.css"/>
-<link rel="stylesheet" type="text/css" href="bootstrap/css/bootstrap-theme.min.css"/>
-<link rel="stylesheet" type="text/css" href="css/style_view.css" />
+<link rel="stylesheet" type="text/css" href="css/style_view.css?v=20261229" />
 </head>
 
 <body>
