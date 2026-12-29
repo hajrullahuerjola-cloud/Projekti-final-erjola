@@ -144,7 +144,10 @@
 
     <footer class="app-footer">
         <span>EduAdmin © <?php echo date("Y"); ?></span>
-        <a href="AboutManagement.php">Rreth sistemit</a>
+        <div class="footer-links">
+            <a href="privacy.php">Privatësia</a>
+            <a href="AboutManagement.php">Rreth sistemit</a>
+        </div>
     </footer>
 
     <?php if (!empty($_SESSION['flash_notice'])): ?>

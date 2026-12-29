@@ -161,7 +161,7 @@ body {
 
 .about-link {
     display: block;
-    margin-top: 24px;
+    margin: 0;
     color: var(--muted);
     text-align: center;
     text-decoration: none;
@@ -169,6 +169,55 @@ body {
 }
 
 .about-link:hover { color: var(--blue); }
+.login-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 24px; }
+
+.policy-page {
+    min-height: 100vh;
+    padding: 28px 20px 44px;
+    background:
+        radial-gradient(circle at 8% 0, rgba(191, 219, 254, .55), transparent 30%),
+        #f8fafc;
+}
+
+.policy-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 920px;
+    margin: 0 auto 22px;
+}
+
+.policy-brand { display: flex; align-items: center; gap: 11px; color: var(--text); text-decoration: none; }
+.policy-brand .brand-mark { width: 42px; height: 42px; margin: 0; border: 0; border-radius: 12px; background: var(--blue); color: #fff; font-size: 13px; }
+.policy-brand strong, .policy-brand small { display: block; }
+.policy-brand strong { font-size: 14px; }
+.policy-brand small { margin-top: 2px; color: var(--muted); font-size: 11px; }
+.policy-back { color: var(--blue); text-decoration: none; font-size: 13px; font-weight: 750; }
+.policy-back:hover { color: var(--blue-dark); }
+
+.policy-card {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 52px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 16px 42px rgba(15, 23, 42, .07);
+}
+
+.policy-eyebrow { margin: 0 0 8px; color: var(--blue); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; }
+.policy-card h1 { margin: 0; font-size: clamp(30px, 5vw, 42px); letter-spacing: -1.5px; }
+.policy-intro { max-width: 700px; margin: 14px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.policy-updated { margin-top: 12px; color: #94a3b8; font-size: 12px; }
+.policy-note { margin: 24px 0 4px; padding: 14px 16px; border: 1px solid #bfdbfe; border-radius: 10px; background: #eff6ff; color: #1e40af; font-size: 13px; line-height: 1.6; }
+.policy-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 30px; margin-top: 28px; }
+.policy-section { padding-top: 18px; border-top: 1px solid var(--line); }
+.policy-section h2 { margin: 0 0 8px; font-size: 16px; letter-spacing: -.2px; }
+.policy-section p, .policy-section li { color: #475569; font-size: 13px; line-height: 1.75; }
+.policy-section p { margin: 0; }
+.policy-section ul { margin: 7px 0 0; padding-left: 19px; }
+.policy-contact { grid-column: 1 / -1; }
+.policy-footer { max-width: 920px; margin: 18px auto 0; color: #94a3b8; text-align: center; font-size: 11px; }
 
 @media (max-width: 800px) {
     .login-page { grid-template-columns: 1fr; }
@@ -177,4 +226,7 @@ body {
     .login-brand h1 { font-size: 38px; letter-spacing: -2px; }
     .login-brand > p:last-child { font-size: 15px; }
     .login-card-wrap { min-height: 480px; padding: 36px 24px; }
+    .policy-page { padding: 18px 12px 30px; }
+    .policy-sections { grid-template-columns: 1fr; gap: 18px; }
+    .policy-contact { grid-column: auto; }
 }

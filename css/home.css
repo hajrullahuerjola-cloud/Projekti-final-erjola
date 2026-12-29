@@ -374,7 +374,9 @@ body {
     color: var(--muted);
     font-size: 12px;
 }
+.footer-links { display: flex; align-items: center; gap: 16px; }
 .app-footer a { color: var(--muted); text-decoration: none; }
+.app-footer a:hover { color: var(--blue); }
 
 .notice-toast {
     position: fixed;

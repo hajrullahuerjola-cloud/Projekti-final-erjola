@@ -59,7 +59,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>EduAdmin | Sistemi i Menaxhimit</title>
-    <link rel="stylesheet" type="text/css" href="css/login.css?v=20261229" />
+    <link rel="stylesheet" type="text/css" href="css/login.css?v=20261229-privacy" />
 </head>
 <body>
     <main class="login-page">
@@ -88,7 +88,10 @@
 
                     <button type="submit" name="btn_log" value="Sign in">Hyr në sistem <span aria-hidden="true">→</span></button>
                 </form>
-                <a class="about-link" href="AboutManagement.php">Rreth sistemit</a>
+                <nav class="login-links" aria-label="Lidhje informuese">
+                    <a class="about-link" href="AboutManagement.php">Rreth sistemit</a>
+                    <a class="about-link" href="privacy.php">Politika e privatësisë</a>
+                </nav>
             </div>
         </section>
     </main>
