@@ -1,0 +1,38 @@
+<?php
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "projekti-final-erjola";
+
+// Krijimi i lidhjes me databazën
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+// Kontrollimi i lidhjes
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
+$conn->set_charset("utf8mb4");
+
+// Compatibility helpers for the legacy PHP modules in this project.
+// They keep the existing modules working on modern PHP/MySQLi installations.
+if (!function_exists("mysql_query")) {
+    function mysql_query($query) {
+        global $conn;
+        return mysqli_query($conn, $query);
+    }
+
+    function mysql_fetch_array($result) {
+        return mysqli_fetch_array($result);
+    }
+
+    function mysql_fetch_assoc($result) {
+        return mysqli_fetch_assoc($result);
+    }
+
+    function mysql_error() {
+        global $conn;
+        return mysqli_error($conn);
+    }
+}
+?>

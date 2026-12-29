@@ -1,0 +1,145 @@
+:root {
+    --blue: #2563eb;
+    --text: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    background: transparent;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.panel {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, .06);
+}
+
+.panel-heading {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+}
+
+.panel-heading h1 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: -.4px;
+}
+
+.panel-body {
+    padding: 24px;
+}
+
+.container, .container_form {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.container p, .p_font {
+    color: var(--muted);
+}
+
+.panel form {
+    display: grid;
+    gap: 14px;
+}
+
+.panel form > div,
+.teacher_name_pos,
+.teacher_bday_box,
+.teacher_bdayPlace_pos,
+.teacher_address_pos,
+.teacher_degree_pos,
+.teacher_salary_pos,
+.teacher_married_pos,
+.teacher_mobile_pos,
+.teacher_mail_pos,
+.teacher_note_pos,
+.faculty_pos,
+.text_box_pos {
+    width: 100% !important;
+    max-width: 680px;
+    margin: 0 auto !important;
+}
+
+.teacher_name_pos,
+.teacher_bday_box {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.teacher_bday_box { grid-template-columns: auto repeat(3, minmax(90px, 1fr)); align-items: center; }
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+select,
+textarea,
+.form-control {
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+}
+
+textarea.form-control { height: 96px; resize: vertical; }
+input:focus, select:focus, textarea:focus { border-color: #93c5fd; box-shadow: 0 0 0 3px rgba(37,99,235,.08); }
+
+.select_style {
+    display: block;
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.select_style select { border: 0; background: #fff; }
+
+input[type="radio"], input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0 6px 0 12px;
+    accent-color: var(--blue);
+}
+
+.btn,
+input[type="submit"],
+input[type="reset"],
+input[type="button"] {
+    min-height: 42px;
+    padding: 9px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: #334155;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-primary,
+input[type="submit"] {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+}
+
+.btn-primary:hover, input[type="submit"]:hover { background: #1d4ed8; }
+
+@media (max-width: 700px) {
+    .panel-body { padding: 16px; }
+    .teacher_name_pos, .teacher_bday_box { grid-template-columns: 1fr; }
+}
