@@ -32,7 +32,8 @@ if (isset($_POST['btn_sub'])) {
     $stmt->bind_param("issss", $lid, $title, $content, $status, $note);
 
     if ($stmt->execute()) {
-        $msg = "1 Record inserted...";
+        $_SESSION['flash_notice'] = "Regjistrimi u shtua me sukses.";
+        $msg = "";
     } else {
         $msg = "Insert Failed... " . $stmt->error;
     }

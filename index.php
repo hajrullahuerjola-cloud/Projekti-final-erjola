@@ -26,9 +26,19 @@
         if ($row && (password_verify($pwd, $row['password']) || hash_equals((string)$row['password'], $pwd))) {
             if (!password_verify($pwd, $row['password'])) {
                 $passwordHash = password_hash($pwd, PASSWORD_DEFAULT);
+                if ($passwordHash === false) {
+                    throw new RuntimeException("Could not securely hash the login password.");
+                }
                 $updatePassword = $conn->prepare("UPDATE users_tbl SET password = ? WHERE u_id = ?");
+                if ($updatePassword === false) {
+                    throw new RuntimeException("Could not prepare password migration: " . $conn->error);
+                }
                 $updatePassword->bind_param("si", $passwordHash, $row['u_id']);
-                $updatePassword->execute();
+                if (!$updatePassword->execute()) {
+                    $error = $updatePassword->error;
+                    $updatePassword->close();
+                    throw new RuntimeException("Could not migrate the login password: " . $error);
+                }
                 $updatePassword->close();
             }
             session_regenerate_id(true);

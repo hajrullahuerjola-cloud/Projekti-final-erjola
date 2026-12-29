@@ -30,7 +30,8 @@ if (isset($_POST['btn_sub'])) {
     $stmt->bind_param("sss", $loca_name, $description, $note);
 
     if ($stmt->execute()) {
-        $msg = "1 Record Inserted Successfully!";
+        $_SESSION['flash_notice'] = "Regjistrimi u shtua me sukses.";
+        $msg = "";
     } else {
         $msg = "Insert Failed: " . $stmt->error;
     }

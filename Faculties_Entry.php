@@ -29,7 +29,8 @@ if (isset($_POST['btn_sub'])) {
     $stmt->bind_param("ss", $faculties_name, $note);
 
     if ($stmt->execute()) {
-        $msg = "1 Row Inserted";
+        $_SESSION['flash_notice'] = "Regjistrimi u shtua me sukses.";
+        $msg = "";
     } else {
         $msg = "Insert Error: " . $stmt->error;
     }

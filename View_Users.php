@@ -11,8 +11,10 @@ if(isset($_GET['rs_id']))
 	if($opr=="del")
 {
 	$del_sql=mysql_query("DELETE FROM users_tbl WHERE u_id=$id");
-	if($del_sql)
-		$msg="1 Record Deleted... !";
+	if($del_sql) {
+		$_SESSION['flash_notice']="Regjistrimi u fshi me sukses.";
+		$msg="";
+	}
 	else
 		$msg="Could not Delete :".mysql_error();	
 			

@@ -27,8 +27,10 @@ $sql_ins=mysql_query("INSERT INTO sub_tbl
 							)
 					");
 	
-if($sql_ins==true)
-	$msg="1 Row Inserted";
+if($sql_ins==true) {
+	$_SESSION['flash_notice']="Regjistrimi u shtua me sukses.";
+	$msg="";
+}
 else
 	$msg="Insert Error:".mysql_error();
 	

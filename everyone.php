@@ -22,7 +22,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>EduAdmin | Paneli i Menaxhimit</title>
-<link rel="stylesheet" type="text/css" href="css/home.css?v=20261229-profile" />
+<link rel="stylesheet" type="text/css" href="css/home.css?v=20261229-notifications" />
 </head>
 <body>
     <header class="app-header">
@@ -147,5 +147,38 @@
         <a href="AboutManagement.php">Rreth sistemit</a>
     </footer>
 
+    <?php if (!empty($_SESSION['flash_notice'])): ?>
+        <div class="notice-toast" role="status" aria-live="polite">
+            <span class="notice-icon" aria-hidden="true">✓</span>
+            <span><?php echo htmlspecialchars($_SESSION['flash_notice']); ?></span>
+            <button type="button" class="notice-close" aria-label="Mbyll njoftimin">×</button>
+        </div>
+        <?php unset($_SESSION['flash_notice']); ?>
+    <?php endif; ?>
+
+    <script>
+        document.addEventListener("click", function (event) {
+            var deleteLink = event.target.closest('a[href*="opr=del"]');
+            if (deleteLink && !window.confirm("A dëshironi ta fshini këtë regjistrim? Ky veprim nuk mund të zhbëhet.")) {
+                event.preventDefault();
+                return;
+            }
+
+            var closeButton = event.target.closest(".notice-close");
+            if (closeButton) {
+                var toast = closeButton.closest(".notice-toast");
+                if (toast) {
+                    toast.remove();
+                }
+            }
+        });
+
+        window.setTimeout(function () {
+            var toast = document.querySelector(".notice-toast");
+            if (toast) {
+                toast.classList.add("notice-toast-hidden");
+            }
+        }, 5000);
+    </script>
 </body>
 </html>

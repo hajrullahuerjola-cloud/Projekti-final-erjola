@@ -1,55 +1,60 @@
 <?php
-$id="";
-$opr="";
-if(isset($_GET['opr']))
-	$opr=$_GET['opr'];
+$id = isset($_GET['rs_id']) ? (int)$_GET['rs_id'] : 0;
+$opr = $_GET['opr'] ?? "";
+$msg = "";
 
-if(isset($_GET['rs_id']))
-	$id=$_GET['rs_id'];
-	
-	
-if(isset($_POST['btn_sub'])){
-	$username=$_POST['usertxt'];
-	$pwd=$_POST['pwdtxt'];
-	$type=$_POST['typetxt'];
-	$note=$_POST['notetxt'];	
-	
+if (isset($_POST['btn_sub'])) {
+    $username = trim($_POST['usertxt'] ?? "");
+    $plainPassword = $_POST['pwdtxt'] ?? "";
+    $passwordHash = $plainPassword !== ""
+        ? password_hash($plainPassword, PASSWORD_DEFAULT)
+        : false;
+    $type = trim($_POST['typetxt'] ?? "");
+    $note = trim($_POST['notetxt'] ?? "");
 
-$sql_ins=mysql_query("INSERT INTO users_tbl 
-						VALUES(
-							NULL,
-							'$username',
-							'$pwd' ,
-							'$type',
-							'$note'
-							)
-					");
-if($sql_ins==true)
-	$msg="1 Row Inserted";
-else
-	$msg="Insert Error:".mysql_error();
-	
+    if ($username === "" || $passwordHash === false) {
+        $msg = "Username and a valid password are required.";
+    } else {
+        $stmt = $conn->prepare(
+            "INSERT INTO users_tbl (username, password, type, note) VALUES (?, ?, ?, ?)"
+        );
+        $stmt->bind_param("ssss", $username, $passwordHash, $type, $note);
+        $stmt->execute();
+        $stmt->close();
+        $_SESSION['flash_notice'] = "Regjistrimi u shtua me sukses.";
+    }
 }
 
-//------------------uodate data----------
-if(isset($_POST['btn_upd'])){
-	$username=$_POST['usertxt'];
-	$pwd=$_POST['pwdtxt'];
-	$type=$_POST['typetxt'];
-	$note=$_POST['notetxt'];
-	
-	$sql_update=mysql_query("UPDATE users_tbl SET 
-								username='$username' ,
-								password='$pwd' , 
-								type='$note' ,
-								note='$note'
-							WHERE
-								u_id=$id
-							");
-	if($sql_update==true)
-		header("location:?tag=view_users");
-	else
-		$msg="Update Fail".mysql_error();
+if (isset($_POST['btn_upd'])) {
+    $username = trim($_POST['usertxt'] ?? "");
+    $newPassword = $_POST['pwdtxt'] ?? "";
+    $type = trim($_POST['typetxt'] ?? "");
+    $note = trim($_POST['notetxt'] ?? "");
+
+    $stmt = $conn->prepare("SELECT password FROM users_tbl WHERE u_id = ?");
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+    $existingUser = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+
+    if (!$existingUser || $username === "") {
+        $msg = "User record not found or username is empty.";
+    } else {
+        $passwordHash = $newPassword !== ""
+            ? password_hash($newPassword, PASSWORD_DEFAULT)
+            : $existingUser['password'];
+        if ($passwordHash === false) {
+            throw new RuntimeException("Could not securely hash the user password.");
+        }
+        $stmt = $conn->prepare(
+            "UPDATE users_tbl SET username = ?, password = ?, type = ?, note = ? WHERE u_id = ?"
+        );
+        $stmt->bind_param("ssssi", $username, $passwordHash, $type, $note, $id);
+        $stmt->execute();
+        $stmt->close();
+        header("Location: ?tag=view_users");
+        exit();
+    }
 }
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -87,21 +92,21 @@ if($opr=="upd")
             <tr>
             	<td>Username </td>
             	<td>
-                	<input type="text" name="usertxt" id="textbox" value="<?php echo $rs_upd['username'];?>" />
+                	<input type="text" name="usertxt" id="textbox" value="<?php echo htmlspecialchars($rs_upd['username']); ?>" required />
                 </td>
             </tr>
             
             <tr>
             	<td>Password</td>
             	<td>
-                	<input type="text" name="pwdtxt" id="textbox" value="<?php  echo $rs_upd['password'];?>" />
+                	<input type="password" name="pwdtxt" id="textbox" placeholder="Lëre bosh për ta mbajtur aktualin" autocomplete="new-password" />
                 </td>
             </tr>
             
             <tr>
             	<td>Type</td>
             	<td>
-                	<input type="text" name="typetxt" id="textbox"  value="<?php echo $rs_upd['type'];?>"/>
+                	<input type="text" name="typetxt" id="textbox" value="<?php echo htmlspecialchars($rs_upd['type']); ?>" required />
                 </td>
             </tr>
             
@@ -150,21 +155,21 @@ else
             <tr>
             	<td>Username </td>
             	<td>
-                	<input type="text" name="usertxt" id="textbox" />
+                	<input type="text" name="usertxt" id="textbox" required />
                 </td>
             </tr>
             
             <tr>
             	<td>Password</td>
             	<td>
-                	<input type="text" name="pwdtxt" id="textbox" />
+                	<input type="password" name="pwdtxt" id="textbox" autocomplete="new-password" required />
                 </td>
             </tr>
             
             <tr>
             	<td>Type</td>
             	<td>
-                	<input type="text" name="typetxt" id="textbox" />
+                	<input type="text" name="typetxt" id="textbox" required />
                 </td>
             </tr>
             

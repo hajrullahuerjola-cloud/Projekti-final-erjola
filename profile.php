@@ -62,6 +62,8 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         $profileError = "Fjalëkalimi aktual nuk është i saktë.";
     } elseif ($newPassword !== "" && strlen($newPassword) < 8) {
         $profileError = "Fjalëkalimi i ri duhet të ketë të paktën 8 karaktere.";
+    } elseif (strlen($newPassword) > 72) {
+        $profileError = "Fjalëkalimi i ri nuk mund të jetë më i gjatë se 72 bajte.";
     } elseif ($newPassword !== "" && $newPassword !== $confirmPassword) {
         $profileError = "Fjalëkalimet e reja nuk përputhen.";
     } else {
@@ -140,11 +142,11 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
             <div class="profile-password-grid">
                 <div class="profile-field">
                     <label for="new-password">Fjalëkalimi i ri</label>
-                    <input id="new-password" type="password" name="new_password" minlength="8" autocomplete="new-password" />
+                    <input id="new-password" type="password" name="new_password" minlength="8" maxlength="72" autocomplete="new-password" />
                 </div>
                 <div class="profile-field">
                     <label for="confirm-password">Konfirmo fjalëkalimin e ri</label>
-                    <input id="confirm-password" type="password" name="confirm_password" minlength="8" autocomplete="new-password" />
+                    <input id="confirm-password" type="password" name="confirm_password" minlength="8" maxlength="72" autocomplete="new-password" />
                 </div>
             </div>
 
